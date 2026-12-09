@@ -44,18 +44,16 @@ const messages = defineMessages({
 interface QuotePolicyDropdownProps {
   value: ApiQuotePolicy;
   onChange: (value: ApiQuotePolicy) => void;
-  container?: PopoverProps['container'];
   disabled?: boolean;
 }
 
 const QuotePolicyDropdown: React.FC<QuotePolicyDropdownProps> = ({
   value,
   onChange,
-  container,
   disabled,
 }) => {
   const intl = useIntl();
-  const overlayTargetRef = useRef<HTMLDivElement | null>(null);
+  const [overlayTarget, setOverlayTarget]= useState<HTMLDivElement | null>(null);
   const previousFocusTargetRef = useRef<HTMLElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -116,7 +114,7 @@ const QuotePolicyDropdown: React.FC<QuotePolicyDropdownProps> = ({
     options.find((item) => item.value === value) ?? options[0];
 
   return (
-    <div ref={overlayTargetRef}>
+    <div ref={setOverlayTarget}>
       <button
         type='button'
         title={intl.formatMessage(messages.change_quote_policy)}
@@ -146,8 +144,7 @@ const QuotePolicyDropdown: React.FC<QuotePolicyDropdownProps> = ({
         offset={5}
         placement='bottom'
         flip
-        reference={overlayTargetRef}
-        container={container}
+        reference={overlayTarget}
         strategy="fixed"
       >
         {({ props, placement }) => (
